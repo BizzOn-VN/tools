@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avatar Frame Generator</title>
+    <meta name="description" content="Upload your avatar and easily add a custom frame to it.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="app-container">
+        <header class="app-header">
+            <h1>Frame Generator</h1>
+            <p>Upload your avatar to automatically generate a beautiful framed profile picture.</p>
+        </header>
+
+        <section class="card">
+            <div class="upload-section">
+                <input type="file" id="avatarInput" accept="image/*" class="hidden-input">
+                <label for="avatarInput" class="upload-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                    Upload Avatar
+                </label>
+                <p class="upload-hint">Supported formats: JPG, PNG, WEBP</p>
+            </div>
+
+            <div class="preview-section hidden" id="previewSection">
+                <h2>Preview</h2>
+                <div class="canvas-container">
+                    <canvas id="canvas"></canvas>
+                </div>
+                
+                <div class="controls">
+                    <div class="scale-control">
+                        <label for="scaleSlider">Zoom Image</label>
+                        <input type="range" id="scaleSlider" min="0.1" max="3" step="0.05" value="1">
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="downloadBtn" class="primary-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        Download Image
+                    </button>
+                    <button id="resetBtn" class="secondary-btn">Start Over</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
