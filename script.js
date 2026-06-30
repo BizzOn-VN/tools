@@ -6,6 +6,7 @@ const downloadBtn = document.getElementById('downloadBtn');
 const resetBtn = document.getElementById('resetBtn');
 const previewSection = document.getElementById('previewSection');
 const uploadSection = document.querySelector('.upload-section');
+const shareHint = document.getElementById('shareHint');
 
 let avatarImg = new Image();
 let frameImg = new Image();
@@ -47,6 +48,13 @@ avatarInput.addEventListener('change', (e) => {
                 
                 uploadSection.classList.add('hidden');
                 previewSection.classList.remove('hidden');
+                
+                // Show hint if on mobile and share is supported
+                const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+                if (isMobile && navigator.share && navigator.canShare) {
+                    shareHint.classList.remove('hidden');
+                }
+                
                 draw();
             };
         };
