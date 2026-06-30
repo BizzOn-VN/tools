@@ -161,11 +161,44 @@ scaleSlider.addEventListener('input', (e) => {
 
 // Download logic
 downloadBtn.addEventListener('click', () => {
+    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    
+    if (isMobile && navigator.share && navigator.canShare) {
+        canvas.toBlob(async (blob) => {
+            const file = new File([blob], 'framed-avatar.png', { type: 'image/png' });
+            if (navigator.canShare({ files: [file] })) {
+                try {
+                    await navigator.share({
+                        files: [file],
+                        title: 'Framed Avatar'
+                    });
+                    return;
+                } catch (err) {
+                    console.log('Share failed or cancelled:', err);
+                    fallbackDownload(isMobile);
+                }
+            } else {
+                fallbackDownload(isMobile);
+            }
+        }, 'image/png');
+    } else {
+        fallbackDownload(isMobile);
+    }
+});
+
+function fallbackDownload(isMobile) {
     const link = document.createElement('a');
     link.download = 'framed-avatar.png';
     link.href = canvas.toDataURL('image/png');
     link.click();
-});
+    
+    // Suggest long press for mobile users if fallback is used
+    if (isMobile) {
+        setTimeout(() => {
+            alert('Mẹo: Nếu ảnh không tự lưu vào Photos, bạn hãy NHẤN GIỮ vào bức ảnh trên màn hình và chọn "Lưu hình ảnh" (Save Image) nhé!');
+        }, 500);
+    }
+}
 
 // Reset logic
 resetBtn.addEventListener('click', () => {
